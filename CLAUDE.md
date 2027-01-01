@@ -20,7 +20,7 @@ Chu, Founder/Owner of Ajared Research Inc. Running an AI research and product st
 |---|------|------|
 | 002 | **Product Development & Management** | Applied research (UX, market, testing ideas) → concept → design → build → launch, full-stack AI engineering |
 | 003 | **Enterprise AI Agents** | Production agents, Graph RAG, task automation |
-| 004 | **Data & AI Strategy** | Audits, readiness assessments, governance, GEO, exec coaching |
+| 004 | **Data & AI Strategy** | Audits, readiness assessments, governance, GEO (incl. "help AI agents find your brand"), exec coaching |
 
 Applied Research (formerly 001) is folded into 002; `capabilities/001-applied-research.html` is a hand-written redirect with no .xml source. File numbers stay 002–004 to keep URLs; the overview page displays them as 001–003.
 → Details: memory/context/company.md
@@ -31,7 +31,6 @@ Applied Research (formerly 001) is folded into 002; `capabilities/001-applied-re
 | Advisory | Talk to a Human about AI | cal.com/ajared/talk-to-a-human-about-ai |
 | Build | 1 Month AI Development Sprint | ajared.ca/ai-sprint/ |
 | Learn | Get Started with AI | cal.com/ajared/get-started-with-ai |
-| AI Search | Help AI Agents find your brand | ajared.ca/about/ |
 
 ## Terms
 | Term | Meaning |
