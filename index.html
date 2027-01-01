@@ -839,6 +839,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .inquiry[open] { animation: inqIn 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
         @keyframes inqIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
         .inquiry h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 1.25rem; color: var(--color-ink-darkest); }
+        .notify { width: min(440px, calc(100vw - 2rem)); }
         .inq-form { padding: 1.5rem 1.75rem 1.75rem; }
         .inq-form[hidden], .inq-done[hidden], .inq-status[hidden] { display: none; }
         .inq-top { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
@@ -1674,7 +1675,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <div class="product-card th-senseofself">
 <span class="label product-label">Sense of Self · Coming soon</span><h3>Sense of Self</h3>
 <p>Sense of Self reads your social media archive and paints a portrait of the person in it: what you talk about, when you post, the habits you have formed, and how other people respond to you. It is in development now.</p>
-<a href="#inquire" class="product-link" data-service="Sense of Self launch">Get notified at launch →</a>
+<a href="#notify" class="product-link">Get notified at launch →</a>
 </div>
 </div></section><div class="footer">
 <div>
@@ -1689,7 +1690,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 </div>
 </div>
-<script src="/scripts/moire.js?v=2193a2b971" defer></script><dialog class="inquiry" id="inquire" aria-labelledby="inquiry-title"><form id="inquiry-form" class="inq-form" action="https://formspree.io/f/mrearkjn" method="POST" novalidate="novalidate">
+<script src="/scripts/moire.js?v=a87919f6bc" defer></script><dialog class="inquiry" id="inquire" aria-labelledby="inquiry-title"><form id="inquiry-form" class="inq-form" action="https://formspree.io/f/mrearkjn" method="POST" novalidate="novalidate">
 <input type="hidden" name="_subject" value="New Inquiry — Ajared Research Inc"><input type="hidden" name="_replyto" value=""><input type="hidden" name="page" id="inquiry-page" value=""><input type="hidden" name="topic" id="inquiry-topic" value=""><div class="inq-top">
 <svg class="inq-pyr" viewBox="0 0 110 105" aria-hidden="true"><path fill-rule="evenodd" d="M7 0 0 105h110zM15 30l-5 63h72z"></path></svg><span class="inq-kicker">New inquiry<span class="inq-re" id="inquiry-re"></span></span><button type="button" class="inq-x" id="inquiry-close" aria-label="Close inquiry form">✕</button>
 </div>
@@ -1710,6 +1711,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <svg class="inq-pyr" viewBox="0 0 110 105" aria-hidden="true"><path fill-rule="evenodd" d="M7 0 0 105h110zM15 30l-5 63h72z"></path></svg><h2>Thanks<span id="inquiry-done-name"></span>.</h2>
 <p>Your message is in. We reply within 48–72 hours.</p>
 <button type="button" class="inq-send" data-close="data-close">Close</button>
-</div></dialog><script src="/scripts/inquiry.js?v=2193a2b971" defer></script><script src="/scripts/nav.js?v=2193a2b971" defer></script>
+</div></dialog><script src="/scripts/inquiry.js?v=a87919f6bc" defer></script><dialog class="inquiry notify" id="notify" aria-labelledby="notify-title"><form id="notify-form" class="inq-form" action="https://formspree.io/f/mrearkjn" method="POST" novalidate="novalidate">
+<input type="hidden" name="_subject" value="Launch list — Sense of Self"><input type="hidden" name="_replyto" value=""><input type="hidden" name="list" value="Sense of Self launch"><input type="hidden" name="page" id="notify-page" value=""><div class="inq-top">
+<svg class="inq-pyr" viewBox="0 0 110 105" aria-hidden="true"><path fill-rule="evenodd" d="M7 0 0 105h110zM15 30l-5 63h72z"></path></svg><span class="inq-kicker">Launch list<span class="inq-re">Sense of Self</span></span><button type="button" class="inq-x" data-close="data-close" aria-label="Close launch list form">✕</button>
+</div>
+<h2 id="notify-title">Get told when Sense of Self launches.</h2>
+<label class="inq-field"><span>Email</span><input type="email" name="email" id="notify-email" required="required" autocomplete="email" placeholder="you@example.com"></label><p class="inq-status" id="notify-status" role="status" aria-live="polite" hidden="hidden"></p>
+<button type="submit" class="inq-send" id="notify-submit">Notify me ↗</button><p class="inq-foot">One email when it launches.</p>
+</form>
+<div class="inq-done" id="notify-done" hidden="hidden">
+<svg class="inq-pyr" viewBox="0 0 110 105" aria-hidden="true"><path fill-rule="evenodd" d="M7 0 0 105h110zM15 30l-5 63h72z"></path></svg><h2>You're on the list.</h2>
+<p>We'll email you when Sense of Self launches.</p>
+<button type="button" class="inq-send" data-close="data-close">Close</button>
+</div></dialog><script src="/scripts/notify.js?v=a87919f6bc" defer></script><script src="/scripts/nav.js?v=a87919f6bc" defer></script>
 </body>
 </html>

@@ -225,7 +225,7 @@
       <Description>Build your family tree online, record each relative's story, and share your lineage with the people who matter. Add your family members, send one link, and everyone can see where they fit — this generation and the ones before it.</Description>
       <CTA>Start your family tree →</CTA>
     </Product>
-    <Product theme="senseofself" label="Sense of Self · Coming soon" title="Sense of Self" href="#inquire" service="Sense of Self launch">
+    <Product theme="senseofself" label="Sense of Self · Coming soon" title="Sense of Self" href="#notify" notify="Sense of Self">
       <Description>Sense of Self reads your social media archive and paints a portrait of the person in it: what you talk about, when you post, the habits you have formed, and how other people respond to you. It is in development now.</Description>
       <CTA>Get notified at launch →</CTA>
     </Product>

@@ -859,6 +859,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
         .inquiry[open] { animation: inqIn 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
         @keyframes inqIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
         .inquiry h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 1.25rem; color: var(--color-ink-darkest); }
+        .notify { width: min(440px, calc(100vw - 2rem)); }
         .inq-form { padding: 1.5rem 1.75rem 1.75rem; }
         .inq-form[hidden], .inq-done[hidden], .inq-status[hidden] { display: none; }
         .inq-top { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
@@ -1493,6 +1494,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <!-- Inquiry dialog: on every page so any a[href="#inquire"] opens it in place -->
         <xsl:call-template name="InquiryDialog" />
         <script src="/scripts/inquiry.js?v={$assetv}" defer="defer"></script>
+        <!-- Launch-list dialog: only on pages with a product still to launch -->
+        <xsl:if test="Products/Product[@notify]">
+          <xsl:call-template name="NotifyDialog"><xsl:with-param name="product" select="Products/Product[@notify][1]/@notify"/></xsl:call-template>
+          <script src="/scripts/notify.js?v={$assetv}" defer="defer"></script>
+        </xsl:if>
         <script src="/scripts/nav.js?v={$assetv}" defer="defer"></script>
         <xsl:if test="@id='about'">
           <script src="/scripts/way.js?v={$assetv}" defer="defer"></script>
@@ -1735,6 +1741,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <svg class="inq-pyr" viewBox="0 0 110 105" aria-hidden="true"><path fill-rule="evenodd" d="M7 0 0 105h110zM15 30l-5 63h72z"/></svg>
         <h2>Thanks<span id="inquiry-done-name"></span>.</h2>
         <p>Your message is in. We reply within 48–72 hours.</p>
+        <button type="button" class="inq-send" data-close="data-close">Close</button>
+      </div>
+    </dialog>
+  </xsl:template>
+
+  <!-- Launch list: email-only sign-up for a product still in development, kept apart from the
+       inquiry form. scripts/notify.js opens it from any a[href="#notify"] or a #notify URL hash. -->
+  <xsl:template name="NotifyDialog">
+    <xsl:param name="product"/>
+    <dialog class="inquiry notify" id="notify" aria-labelledby="notify-title">
+      <form id="notify-form" class="inq-form" action="https://formspree.io/f/mrearkjn" method="POST" novalidate="novalidate">
+        <input type="hidden" name="_subject" value="Launch list — {$product}" />
+        <input type="hidden" name="_replyto" value="" />
+        <input type="hidden" name="list" value="{$product} launch" />
+        <input type="hidden" name="page" id="notify-page" value="" />
+        <div class="inq-top">
+          <svg class="inq-pyr" viewBox="0 0 110 105" aria-hidden="true"><path fill-rule="evenodd" d="M7 0 0 105h110zM15 30l-5 63h72z"/></svg>
+          <span class="inq-kicker">Launch list<span class="inq-re"><xsl:value-of select="$product"/></span></span>
+          <button type="button" class="inq-x" data-close="data-close" aria-label="Close launch list form">✕</button>
+        </div>
+        <h2 id="notify-title">Get told when <xsl:value-of select="$product"/> launches.</h2>
+        <label class="inq-field"><span>Email</span><input type="email" name="email" id="notify-email" required="required" autocomplete="email" placeholder="you@example.com" /></label>
+        <p class="inq-status" id="notify-status" role="status" aria-live="polite" hidden="hidden"></p>
+        <button type="submit" class="inq-send" id="notify-submit">Notify me ↗</button>
+        <p class="inq-foot">One email when it launches.</p>
+      </form>
+      <div class="inq-done" id="notify-done" hidden="hidden">
+        <svg class="inq-pyr" viewBox="0 0 110 105" aria-hidden="true"><path fill-rule="evenodd" d="M7 0 0 105h110zM15 30l-5 63h72z"/></svg>
+        <h2>You're on the list.</h2>
+        <p>We'll email you when <xsl:value-of select="$product"/> launches.</p>
         <button type="button" class="inq-send" data-close="data-close">Close</button>
       </div>
     </dialog>
