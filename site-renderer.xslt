@@ -357,6 +357,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
             pointer-events: none;
         }
 
+        /* Three offers sit in one row */
+        .services-grid.n3 { grid-template-columns: repeat(3, 1fr); }
+        .services-grid.n3 .service-card { border-bottom: none; border-right: var(--grid-line); }
+        .services-grid.n3 .service-card:last-child { border-right: none; }
+        @media (max-width: 900px) {
+            .services-grid.n3 { grid-template-columns: 1fr; }
+            .services-grid.n3 .service-card { border-right: none; border-bottom: var(--grid-line); }
+            .services-grid.n3 .service-card:last-child { border-bottom: none; }
+        }
+
         /* Services Grid */
         .services-grid {
             display: grid;
@@ -1002,6 +1012,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
         .cap-does li:last-child { border-bottom: none; }
         .cap-does strong { display: block; font-size: 1.05rem; color: var(--color-ink-darkest); margin-bottom: 0.25rem; }
         .cap-does span { font-size: 0.88rem; line-height: 1.5; color: var(--color-neutral-dark); }
+        .cap-does li.cap-does-more { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+        .cap-does-more a { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--cap-accent, var(--color-terra)); text-decoration: none; }
+        .cap-does-more a:hover { text-decoration: underline; text-underline-offset: 4px; }
         @media (max-width: 900px) {
             .cap-row { grid-template-columns: 1fr; gap: 1.25rem; padding: 2.25rem 1.2rem; }
             .cap-icon svg { width: 52px; height: 52px; }
@@ -1566,7 +1579,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </xsl:template>
 
   <xsl:template match="OfferGrid">
-    <div class="services-grid">
+    <div class="services-grid n{count(Offer)}">
       <xsl:apply-templates select="Offer" />
     </div>
   </xsl:template>
@@ -1915,10 +1928,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <span class="link-arrow">↗</span>
             </a>
         </div>
+        <!-- Overview shows one leading outcome (Do lead="true"); the detail page has the full list -->
         <ul class="cap-does" aria-label="What we do in {@title}">
-          <xsl:for-each select="Does/Do">
-            <li><strong><xsl:value-of select="@name"/></strong><span><xsl:copy-of select="node()"/></span></li>
-          </xsl:for-each>
+          <xsl:choose>
+            <xsl:when test="Does/Do[@lead='true']">
+              <xsl:for-each select="Does/Do[@lead='true']">
+                <li><strong><xsl:value-of select="@name"/></strong><span><xsl:copy-of select="node()"/></span></li>
+              </xsl:for-each>
+              <li class="cap-does-more"><a href="{@href}">All <xsl:value-of select="count(Does/Do)"/> services →</a></li>
+            </xsl:when>
+            <xsl:otherwise>
+              <xsl:for-each select="Does/Do">
+                <li><strong><xsl:value-of select="@name"/></strong><span><xsl:copy-of select="node()"/></span></li>
+              </xsl:for-each>
+            </xsl:otherwise>
+          </xsl:choose>
         </ul>
     </article>
   </xsl:template>

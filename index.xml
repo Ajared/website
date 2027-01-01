@@ -127,8 +127,8 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Help AI Agents easily find your brand",
-              "url": "https://ajared.ca/about/"
+              "name": "Generative Engine Optimization",
+              "url": "https://ajared.ca/capabilities/004-data-strategy.html"
             }
           }
         ]
@@ -225,9 +225,6 @@
         <Track n="02">Adding Tool Use</Track>
         <Track n="03">Agentic Workflows</Track>
       </Tracks>
-    </Offer>
-    <Offer number="04" tag="AI Search" title="Help AI Agents easily find your brand" href="#inquire" service="Data &amp; AI Strategy">
-      <Description>AI agents are how people will discover you next. We add the structured data and schema markup that makes your site legible to them — today.</Description>
     </Offer>
   </OfferGrid>
 

@@ -337,6 +337,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             pointer-events: none;
         }
 
+        /* Three offers sit in one row */
+        .services-grid.n3 { grid-template-columns: repeat(3, 1fr); }
+        .services-grid.n3 .service-card { border-bottom: none; border-right: var(--grid-line); }
+        .services-grid.n3 .service-card:last-child { border-right: none; }
+        @media (max-width: 900px) {
+            .services-grid.n3 { grid-template-columns: 1fr; }
+            .services-grid.n3 .service-card { border-right: none; border-bottom: var(--grid-line); }
+            .services-grid.n3 .service-card:last-child { border-bottom: none; }
+        }
+
         /* Services Grid */
         .services-grid {
             display: grid;
@@ -982,6 +992,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .cap-does li:last-child { border-bottom: none; }
         .cap-does strong { display: block; font-size: 1.05rem; color: var(--color-ink-darkest); margin-bottom: 0.25rem; }
         .cap-does span { font-size: 0.88rem; line-height: 1.5; color: var(--color-neutral-dark); }
+        .cap-does li.cap-does-more { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+        .cap-does-more a { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--cap-accent, var(--color-terra)); text-decoration: none; }
+        .cap-does-more a:hover { text-decoration: underline; text-underline-offset: 4px; }
         @media (max-width: 900px) {
             .cap-row { grid-template-columns: 1fr; gap: 1.25rem; padding: 2.25rem 1.2rem; }
             .cap-icon svg { width: 52px; height: 52px; }
@@ -1502,8 +1515,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Help AI Agents easily find your brand",
-              "url": "https://ajared.ca/about/"
+              "name": "Generative Engine Optimization",
+              "url": "https://ajared.ca/capabilities/004-data-strategy.html"
             }
           }
         ]
@@ -1596,7 +1609,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <button type="button" class="hero-tab" role="tab" id="hero-tab-1" aria-controls="hero-slide-1" aria-selected="true"><span class="n">01</span><span class="name">AI Studio</span></button><button type="button" class="hero-tab" role="tab" id="hero-tab-2" aria-controls="hero-slide-2" aria-selected="false" tabindex="-1"><span class="n">02</span><span class="name">Family Tree</span></button><button type="button" class="hero-tab" role="tab" id="hero-tab-3" aria-controls="hero-slide-3" aria-selected="false" tabindex="-1"><span class="n">03</span><span class="name">Retailytics</span></button><button type="button" class="hero-tab" role="tab" id="hero-tab-4" aria-controls="hero-slide-4" aria-selected="false" tabindex="-1"><span class="n">04</span><span class="name">Sense of Self<span class="soon"> · soon</span></span></button>
 </div>
 <div class="moire-container" id="moire"></div></section><div class="ruler-x" style="position: relative; z-index: 1;"></div>
-<div class="services-grid">
+<div class="services-grid n3">
 <div class="service-card">
 <div>
 <span class="label"><span style="color: #a1665e;">01</span> — Advisory</span><h3>Talk to a Human about AI</h3>
@@ -1634,13 +1647,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 </div>
 <a href="https://cal.com/ajared/get-started-with-ai" style="text-decoration: none; color: inherit; display: block; margin-top: 2rem;"><div class="arrow-icon"></div></a>
-</div>
-<div class="service-card">
-<div>
-<span class="label"><span style="color: #a1665e;">04</span> — AI Search</span><h3>Help AI Agents easily find your brand</h3>
-<p>AI agents are how people will discover you next. We add the structured data and schema markup that makes your site legible to them — today.</p>
-</div>
-<a href="#inquire" data-service="Data &amp; AI Strategy" style="text-decoration: none; color: inherit; display: block; margin-top: 2rem;"><div class="arrow-icon"></div></a>
 </div>
 </div>
 <div class="footer">

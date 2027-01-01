@@ -116,13 +116,13 @@
           <Do name="Concept Development">Turn a rough idea into a clear, scoped product you can explain to your team and investors.</Do>
           <Do name="Design Thinking">Ship something people understand the first time they use it, tested with real users before any code is written.</Do>
           <Do name="Product Management">Always know what to build next and why, without a full-time product hire.</Do>
-          <Do name="AI-Powered Engineering">A production-ready product, not a demo that breaks the first time real customers use it.</Do>
+          <Do name="AI-Powered Engineering" lead="true">A production-ready product, not a demo that breaks the first time real customers use it.</Do>
         </Does>
     </Capability>
     <Capability number="002" title="Enterprise AI Agents" icon="agents" subtitle="Hours back for your team every week" href="/capabilities/003-enterprise-agents.html">
         <Description>Take repetitive work off your team's plate. Agents handle documents, data entry and routine decisions across the tools you already use, and a person steps in only where judgment matters.</Description>
         <Does>
-          <Do name="AI Agents">Routine tasks handled for you, with your team approving only the calls that need a human.</Do>
+          <Do name="AI Agents" lead="true">Routine tasks handled for you, with your team approving only the calls that need a human.</Do>
           <Do name="Graph RAG">Ask your company’s documents and data a question and get an answer you can trust, with sources.</Do>
           <Do name="Task Automation">Fewer copy-paste jobs between systems, and fewer mistakes from doing them by hand.</Do>
         </Does>
@@ -130,7 +130,7 @@
     <Capability number="003" title="Data and AI Strategy" icon="strategy" subtitle="Know where AI pays off before you spend" href="/capabilities/004-data-strategy.html">
         <Description>Know exactly where AI will pay off in your business before you spend on it. We look at your data and your operations, then give you a plan your team can act on, not a slide deck that sits in a drawer.</Description>
         <Does>
-          <Do name="Reliable AI">AI answers your team can rely on, grounded in your own data instead of guesswork.</Do>
+          <Do name="Reliable AI" lead="true">AI answers your team can rely on, grounded in your own data instead of guesswork.</Do>
           <Do name="Location Intelligence">See where your customers, outlets and opportunities are, and decide where to grow next.</Do>
           <Do name="Generative Engine Optimization">Get recommended when customers ask ChatGPT and other AI assistants about what you do.</Do>
           <Do name="Executive AI Coaching">Make confident AI decisions as a founder or leader without having to become a technologist.</Do>
