@@ -77,6 +77,7 @@
 
   <CapabilityHero>
     <Title>Enterprise AI Agents</Title>
+    <Tagline>Hours back for your team every week</Tagline>
   </CapabilityHero>
 
   <PageBody>
@@ -101,7 +102,7 @@
     </Section>
 
 
-    <Section title="Deliverables">
+    <Section title="What you get">
       <Deliverables>
         <Row checked="true">Architecture document</Row>
         <Row checked="true">Production agent + test suite</Row>

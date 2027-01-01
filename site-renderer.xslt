@@ -1273,34 +1273,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
         .cap-flow li { display: flex; align-items: baseline; font-size: clamp(1.1rem, 1.6vw, 1.4rem); font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink-darkest); }
         .cap-flow .n { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 400; color: var(--color-terra); margin-right: 0.5rem; }
         .cap-flow li:not(:last-child)::after { content: '→'; margin: 0 1.2rem; font-weight: 400; color: var(--color-ink-light); }
-        .cap-deliverables { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 2rem; }
-        .cap-deliverables li { display: flex; gap: 0.75rem; align-items: baseline; padding: 0.8rem 0; border-bottom: 1px solid var(--color-ink-lighter); font-size: 0.95rem; line-height: 1.45; color: var(--color-ink-darkest); }
-        .cap-deliverables .d-mark { font-family: var(--font-mono); color: var(--color-terra); min-width: 1rem; }
-        .cap-deliverables li.optional { color: var(--color-ink-dark); font-style: italic; }
-        .cap-deliverables li.optional .d-mark { color: var(--color-ink-light); font-style: normal; }
 
 
-        /* Detail layout: overview band (lead + steps), accent cards, deliverables as chips */
+        /* Detail layout: plain lead, services as cards, deliverables as a "what you get" kit */
         .page-capability-detail .page-body { display: flex; flex-direction: column; }
-        .page-capability-detail .cap-lead { order: 0; background: #f1f8f8; }
-        .page-capability-detail .cap-section--how { order: 1; background: #f1f8f8; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 1.5rem; padding-top: 0.5rem; padding-bottom: 2.25rem; }
+        .page-capability-detail .cap-lead { order: 0; }
+        .page-capability-detail .cap-section--how { order: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 1.5rem; padding-top: 0.5rem; padding-bottom: 2.25rem; }
         .page-capability-detail .cap-section--how .cap-section-title { margin: 0; }
-        .page-capability-detail .cap-section--what { order: 2; }
+        .page-capability-detail .cap-section--what { order: 2; background: #f6fafa; }
         .page-capability-detail .cap-section--deliverables { order: 3; }
-        .page-capability-detail .cap-offerings { display: flex; flex-wrap: wrap; gap: 1.75rem 2rem; }
-        .page-capability-detail .cap-card { flex: 1 1 340px; display: flex; flex-direction: column; gap: 0.6rem; }
+        .page-capability-detail .cap-offerings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+        .page-capability-detail .cap-card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.5rem; background: #fff; border: 1px solid var(--color-ink-lighter); border-radius: 6px; }
+        .page-capability-detail .cap-card h3 { font-size: 1.15rem; color: var(--color-ink-darkest); }
+        .page-capability-detail .cap-card p { font-size: 1rem; color: var(--color-ink-dark); }
+        .page-capability-detail .cap-card .cap-proof { margin-top: auto; }
+        .page-capability-detail .cap-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        .page-capability-detail .cap-card:last-child:nth-child(odd) .cap-proof { max-width: 36rem; }
         .cap-proof { display: flex; align-items: center; gap: 0.85rem; margin-top: 0.4rem; padding: 0.6rem; border: 1px solid var(--color-ink-lighter); border-radius: 6px; text-decoration: none; color: var(--color-ink-darkest); transition: border-color 0.2s, background 0.2s; }
         .cap-proof:hover { border-color: var(--color-terra); background: rgba(161, 102, 94, 0.05); }
         .cap-proof img { width: 120px; height: 90px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
         .cap-proof-text { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.88rem; line-height: 1.45; }
         .cap-proof-kicker { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-terra); font-weight: 700; }
-        .page-capability-detail .cap-card h3 { align-self: flex-start; text-decoration: underline; text-decoration-color: var(--color-terra); text-decoration-thickness: 2px; text-underline-offset: 0.35em; text-decoration-skip-ink: none; padding-bottom: 0.2rem; }
-        .page-capability-detail .cap-deliverables { display: block; color: var(--color-ink-darkest); }
-        .page-capability-detail .cap-deliverables li { display: inline-block; border: 0; padding: 0; margin-right: 1.6rem; font-size: 1.05rem; line-height: 2.1; text-decoration: underline; text-decoration-color: var(--color-terra); text-decoration-thickness: 2px; text-underline-offset: 0.35em; text-decoration-skip-ink: none; }
-        .page-capability-detail .cap-deliverables .d-mark { display: none; }
-        .page-capability-detail .cap-deliverables li.optional { display: block; margin: 1rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--color-ink-lighter); font-size: 0.92rem; font-style: normal; color: var(--color-ink-dark); text-decoration: none; }
-        .page-capability-detail .cap-deliverables .d-also { margin-right: 0.5rem; }
-        .page-capability-detail .cap-deliverables .d-opt { text-decoration: underline dashed var(--color-ink-light); text-decoration-thickness: 1.5px; text-underline-offset: 0.35em; text-decoration-skip-ink: none; }
+        .detail-title-tagline { flex-basis: 100%; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #bfe3e0; margin: 0.35rem 0 0; max-width: none; }
+        /* What you get: one tile per deliverable, optional extra as a dashed pill */
+        .cap-kit { list-style: none; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 1rem; }
+        .cap-kit li { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; min-height: 140px; padding: 1.25rem; background: var(--color-ink-darkest); color: #fff; border-radius: 6px; border-bottom: 3px solid var(--color-terra); }
+        .cap-kit .d-icon { width: 30px; height: 30px; color: #7fd1c8; }
+        .cap-kit .d-name { font-size: 1.05rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+        .cap-also { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.25rem; padding: 0.6rem 1rem; border: 1.5px dashed var(--color-ink-light); border-radius: 6px; font-size: 0.95rem; color: var(--color-ink-dark); max-width: none; }
+        .cap-also .plus { font-family: var(--font-mono); font-weight: 700; color: var(--color-terra); }
+        .cap-also strong { color: var(--color-ink-darkest); }
 
 
         @media (max-width: 1100px) {
@@ -1312,7 +1314,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
             .cap-lead { padding: 1.75rem 1rem 1.5rem; }
             .cap-section { padding: 1.75rem 1rem 2rem; }
             .cap-card { padding-left: 1rem; padding-right: 1rem; }
-            .page-capability-detail .cap-card { padding-left: 0; padding-right: 0; }
+            .page-capability-detail .cap-offerings { grid-template-columns: minmax(0, 1fr); }
+            .page-capability-detail .cap-card { padding: 1.25rem; }
+            .cap-kit { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.75rem; }
+            .cap-kit li { min-height: 120px; padding: 1rem; }
             .cap-flow { flex-wrap: nowrap; }
             .cap-flow li { font-size: clamp(0.82rem, 3.9vw, 1rem); white-space: nowrap; }
             .cap-flow .n { display: none; }
@@ -1320,8 +1325,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
             .page-capability-detail .cap-nav-center { display: none; }
             .page-capability-detail .cta-block { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding: 1.8rem 1rem; }
             .page-capability-detail .cta-btn { white-space: normal; text-align: center; }
-            .cap-deliverables { grid-template-columns: 1fr !important; }
-            .page-capability-detail .cap-deliverables { display: block; }
             .page-capability-detail .cap-nav { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
             .page-capability-detail .cap-nav-prev, .page-capability-detail .cap-nav-next { padding: 0.9rem 1rem; font-size: 0.7rem; line-height: 1.4; }
         }
@@ -1330,8 +1333,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
         
         .cta-block { background: var(--color-ink-darkest); display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 3.5rem 2.5rem; gap: 2.5rem; border-top: 3px solid var(--color-terra); }
         .cta-block h3 { font-family: var(--font-primary); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; color: #fff; }
-        .cta-btn { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-terra); border: 2px solid var(--color-terra); padding: 0.9rem 1.8rem; transition: background 0.2s, color 0.2s; white-space: nowrap; background: transparent; }
-        .cta-btn:hover { background: var(--color-terra); color: #fff; }
+        .cta-btn { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: #fff; background: var(--color-terra); border: 2px solid var(--color-terra); font-weight: 700; padding: 0.9rem 1.8rem; transition: background 0.2s, color 0.2s; white-space: nowrap; }
+        .cta-btn:hover { background: #fff; border-color: #fff; color: var(--color-ink-darkest); }
 
         /* ── Deliverable List ─────────────────────────────────── */
         .deliverable-list { border-top: var(--grid-line); }
@@ -2082,6 +2085,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <canvas class="hero-detail-moire" id="heroMoire"></canvas>
       <a href="/capabilities/" class="detail-title-crumb">Capabilities /</a>
       <h1><xsl:value-of select="Title"/></h1>
+      <xsl:if test="Tagline"><p class="detail-title-tagline"><xsl:value-of select="Tagline"/></p></xsl:if>
     </div>
   </xsl:template>
 
@@ -2144,29 +2148,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </xsl:template>
 
   <xsl:template match="Deliverables">
-    <ul class="cap-deliverables">
-      <xsl:for-each select="Row">
+    <xsl:variable name="n" select="count(Row[not(@checked='false')])"/>
+    <!-- Columns so rows come out even: 6 → 3 + 3, 4 → one row of 4 -->
+    <ul class="cap-kit">
+      <xsl:attribute name="style">--cols: <xsl:choose>
+        <xsl:when test="$n mod 3 = 0">3</xsl:when>
+        <xsl:when test="$n &lt;= 5"><xsl:value-of select="$n"/></xsl:when>
+        <xsl:otherwise>4</xsl:otherwise>
+      </xsl:choose></xsl:attribute>
+      <xsl:for-each select="Row[not(@checked='false')]">
         <li>
-          <xsl:if test="@checked='false'"><xsl:attribute name="class">optional</xsl:attribute></xsl:if>
-          <span class="d-mark" aria-hidden="true">
-            <xsl:choose>
-              <xsl:when test="@checked='false'">+</xsl:when>
-              <xsl:otherwise>✓</xsl:otherwise>
-            </xsl:choose>
-          </span>
-          <xsl:choose>
-            <xsl:when test="@checked='false'">
-              <span class="d-also">Also available:</span>
-              <span class="d-opt"><xsl:choose>
-                <xsl:when test="starts-with(., 'Optional: ')"><xsl:value-of select="substring-after(., 'Optional: ')"/></xsl:when>
-                <xsl:otherwise><xsl:value-of select="."/></xsl:otherwise>
-              </xsl:choose></span>
-            </xsl:when>
-            <xsl:otherwise><span><xsl:value-of select="."/></span></xsl:otherwise>
-          </xsl:choose>
+          <svg class="d-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h11l7 7v19H8z"/><path d="M19 3v7h7"/><path d="M12.5 19.5l3 3 5.5-6"/></svg>
+          <span class="d-name"><xsl:value-of select="."/></span>
         </li>
       </xsl:for-each>
     </ul>
+    <xsl:for-each select="Row[@checked='false']">
+      <p class="cap-also"><span class="plus" aria-hidden="true">+</span><span>Also available: <strong><xsl:choose>
+        <xsl:when test="starts-with(., 'Optional: ')"><xsl:value-of select="substring-after(., 'Optional: ')"/></xsl:when>
+        <xsl:otherwise><xsl:value-of select="."/></xsl:otherwise>
+      </xsl:choose></strong></span></p>
+    </xsl:for-each>
   </xsl:template>
 
   <xsl:template match="CapNav">
