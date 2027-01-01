@@ -197,7 +197,7 @@
   <OfferGrid>
     <Offer number="01" tag="Advisory" title="Talk to a Human about AI" href="/talk/">
       <Description>After talking for 30 minutes, walk away knowing exactly where AI fits you or your business, what to skip and what works right now.</Description>
-      <Byline name="Chu Nnodu" role="Enterprise PM &amp; AI product builder" photo="https://chunnodu.com/images/headshot2026.jpg"/>
+      <Byline name="Chu Nnodu" role="Enterprise PM &amp; AI product builder" photo="/images/chu-nnodu.webp"/>
     </Offer>
     <Offer number="02" tag="Build" title="1 Month AI Development Sprint" href="/ai-sprint/">
       <Description>A focused, time-boxed build. We scope it, ship it, and hand it over in four weeks. Right-sized for teams that want momentum, not a six-month SOW.</Description>

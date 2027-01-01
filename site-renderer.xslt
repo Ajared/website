@@ -1690,7 +1690,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </xsl:if>
         </div>
-        <a href="{@href}">
+        <a href="{@href}" aria-label="{@title}">
             <xsl:if test="@service"><xsl:attribute name="data-service"><xsl:value-of select="@service"/></xsl:attribute></xsl:if>
             <xsl:choose>
                 <xsl:when test="position() = 1">
