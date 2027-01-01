@@ -1664,12 +1664,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </fieldset>
         <p class="inq-status" id="inquiry-status" role="status" aria-live="polite" hidden="hidden"></p>
         <button type="submit" class="inq-send" id="inquiry-submit">Send inquiry ↗</button>
-        <p class="inq-foot">Reply within 48–72 hours · Toronto <a href="tel:+16136613550">+1 613 661 3550</a> · Abuja <a href="tel:+2348050644454">+234 805 064 4454</a></p>
+        <p class="inq-foot">Reply within 48 hours · Toronto <a href="tel:+16136613550">+1 613 661 3550</a> · Abuja <a href="tel:+2348050644454">+234 805 064 4454</a></p>
       </form>
       <div class="inq-done" id="inquiry-done" hidden="hidden">
         <svg class="inq-pyr" viewBox="0 0 110 105" aria-hidden="true"><path fill-rule="evenodd" d="M7 0 0 105h110zM15 30l-5 63h72z"/></svg>
         <h2>Thanks<span id="inquiry-done-name"></span>.</h2>
-        <p>Your message is in. We reply within 48–72 hours.</p>
+        <p>Your message is in. We reply within 48 hours.</p>
         <button type="button" class="inq-send" data-close="data-close">Close</button>
       </div>
     </dialog>
