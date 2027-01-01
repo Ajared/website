@@ -454,6 +454,41 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             opacity: 0.7;
         }
 
+        /* Hero buttons: primary, then an optional secondary for visitors ready to start */
+        .hero-text h1 .accent { color: var(--color-terra); }
+        .hero-ctas { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 1rem; }
+        .btn-secondary { border-color: var(--color-ink-light); color: var(--color-ink-dark); }
+        .btn-secondary:hover { background: var(--color-ink-darkest); border-color: var(--color-ink-darkest); color: var(--color-bg); }
+
+        /* Products section (home page) */
+        .products { border-top: var(--grid-line); }
+        .products-head { padding: 3rem 2rem 1.5rem; border-bottom: var(--grid-line); }
+        .products-head h2 { margin-top: 0.75rem; }
+        .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .product-card {
+            --p-head: var(--color-ink-darkest); --p-acc: var(--color-terra); --p-tint: rgba(0, 0, 0, 0.03);
+            position: relative; padding: 2rem; border-right: var(--grid-line); min-height: 260px;
+            display: flex; flex-direction: column; gap: 0.9rem; transition: background 0.3s;
+        }
+        .product-card:last-child { border-right: none; }
+        .product-card.th-familytree { --p-head: #442b27; --p-acc: #a1665e; --p-tint: #fbf1ec; }
+        .product-card.th-retailytics { --p-head: #023b3b; --p-acc: #046363; --p-tint: #eaf5f5; }
+        .product-card.th-senseofself { --p-head: #141414; --p-acc: #058c8c; --p-tint: #f1f4f4; }
+        .product-card .product-label { color: var(--p-acc); }
+        .product-card h3 { color: var(--p-head); }
+        .product-card p { flex: 1; }
+        .product-link { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: var(--p-acc); text-decoration: none; }
+        .product-link::after { content: ''; position: absolute; inset: 0; }
+        .product-card:hover { background: var(--p-tint); }
+        .product-card:hover .product-link { text-decoration: underline; text-underline-offset: 4px; }
+        .product-link:focus-visible { outline: 2px solid var(--p-acc); outline-offset: 4px; }
+        @media (max-width: 900px) {
+            .products-head { padding: 2.5rem 1rem 1.25rem; }
+            .products-grid { grid-template-columns: 1fr; }
+            .product-card { padding: 1.5rem 1rem; min-height: 0; border-right: none; border-bottom: var(--grid-line); }
+            .product-card:last-child { border-bottom: none; }
+        }
+
         /* Footer */
         .footer {
             padding: 4rem 2rem;
@@ -791,6 +826,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .inquiry[open] { animation: inqIn 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
         @keyframes inqIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
         .inquiry h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 1.25rem; color: var(--color-ink-darkest); }
+        .notify { width: min(440px, calc(100vw - 2rem)); }
         .inq-form { padding: 1.5rem 1.75rem 1.75rem; }
         .inq-form[hidden], .inq-done[hidden], .inq-status[hidden] { display: none; }
         .inq-top { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
@@ -1519,6 +1555,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <svg class="inq-pyr" viewBox="0 0 110 105" aria-hidden="true"><path fill-rule="evenodd" d="M7 0 0 105h110zM15 30l-5 63h72z"></path></svg><h2>Thanks<span id="inquiry-done-name"></span>.</h2>
 <p>Your message is in. We reply within 48 hours.</p>
 <button type="button" class="inq-send" data-close="data-close">Close</button>
-</div></dialog><script src="/scripts/inquiry.js?v=2193a2b971" defer></script><script src="/scripts/nav.js?v=2193a2b971" defer></script><script src="/scripts/cap-detail-moire.js?v=2193a2b971" defer></script>
+</div></dialog><script src="/scripts/inquiry.js?v=a87919f6bc" defer></script><script src="/scripts/nav.js?v=a87919f6bc" defer></script><script src="/scripts/cap-detail-moire.js?v=a87919f6bc" defer></script>
 </body>
 </html>

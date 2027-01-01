@@ -487,6 +487,41 @@ j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
             opacity: 0.7;
         }
 
+        /* Hero buttons: primary, then an optional secondary for visitors ready to start */
+        .hero-text h1 .accent { color: var(--color-terra); }
+        .hero-ctas { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 1rem; }
+        .btn-secondary { border-color: var(--color-ink-light); color: var(--color-ink-dark); }
+        .btn-secondary:hover { background: var(--color-ink-darkest); border-color: var(--color-ink-darkest); color: var(--color-bg); }
+
+        /* Products section (home page) */
+        .products { border-top: var(--grid-line); }
+        .products-head { padding: 3rem 2rem 1.5rem; border-bottom: var(--grid-line); }
+        .products-head h2 { margin-top: 0.75rem; }
+        .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .product-card {
+            --p-head: var(--color-ink-darkest); --p-acc: var(--color-terra); --p-tint: rgba(0, 0, 0, 0.03);
+            position: relative; padding: 2rem; border-right: var(--grid-line); min-height: 260px;
+            display: flex; flex-direction: column; gap: 0.9rem; transition: background 0.3s;
+        }
+        .product-card:last-child { border-right: none; }
+        .product-card.th-familytree { --p-head: #442b27; --p-acc: #a1665e; --p-tint: #fbf1ec; }
+        .product-card.th-retailytics { --p-head: #023b3b; --p-acc: #046363; --p-tint: #eaf5f5; }
+        .product-card.th-senseofself { --p-head: #141414; --p-acc: #058c8c; --p-tint: #f1f4f4; }
+        .product-card .product-label { color: var(--p-acc); }
+        .product-card h3 { color: var(--p-head); }
+        .product-card p { flex: 1; }
+        .product-link { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: var(--p-acc); text-decoration: none; }
+        .product-link::after { content: ''; position: absolute; inset: 0; }
+        .product-card:hover { background: var(--p-tint); }
+        .product-card:hover .product-link { text-decoration: underline; text-underline-offset: 4px; }
+        .product-link:focus-visible { outline: 2px solid var(--p-acc); outline-offset: 4px; }
+        @media (max-width: 900px) {
+            .products-head { padding: 2.5rem 1rem 1.25rem; }
+            .products-grid { grid-template-columns: 1fr; }
+            .product-card { padding: 1.5rem 1rem; min-height: 0; border-right: none; border-bottom: var(--grid-line); }
+            .product-card:last-child { border-bottom: none; }
+        }
+
         /* Footer */
         .footer {
             padding: 4rem 2rem;
@@ -824,6 +859,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
         .inquiry[open] { animation: inqIn 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
         @keyframes inqIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
         .inquiry h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 1.25rem; color: var(--color-ink-darkest); }
+        .notify { width: min(440px, calc(100vw - 2rem)); }
         .inq-form { padding: 1.5rem 1.75rem 1.75rem; }
         .inq-form[hidden], .inq-done[hidden], .inq-status[hidden] { display: none; }
         .inq-top { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
@@ -1425,6 +1461,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="ruler-x" style="position: relative; z-index: 1;"></div>
             </xsl:if>
             <xsl:apply-templates select="OfferGrid" />
+            <xsl:apply-templates select="Products" />
             <xsl:apply-templates select="Offices" />
             <xsl:apply-templates select="About" />
             <xsl:apply-templates select="Offices/Actions" />
@@ -1452,11 +1489,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <!-- Page specific scripts -->
         <xsl:if test="@id='index'">
           <script src="/scripts/moire.js?v={$assetv}" defer="defer"></script>
-          <script src="/scripts/hero-carousel.js?v={$assetv}" defer="defer"></script>
+          <xsl:if test="Hero[Slide]"><script src="/scripts/hero-carousel.js?v={$assetv}" defer="defer"></script></xsl:if>
         </xsl:if>
         <!-- Inquiry dialog: on every page so any a[href="#inquire"] opens it in place -->
         <xsl:call-template name="InquiryDialog" />
         <script src="/scripts/inquiry.js?v={$assetv}" defer="defer"></script>
+        <!-- Launch-list dialog: only on pages with a product still to launch -->
+        <xsl:if test="Products/Product[@notify]">
+          <xsl:call-template name="NotifyDialog"><xsl:with-param name="product" select="Products/Product[@notify][1]/@notify"/></xsl:call-template>
+          <script src="/scripts/notify.js?v={$assetv}" defer="defer"></script>
+        </xsl:if>
         <script src="/scripts/nav.js?v={$assetv}" defer="defer"></script>
         <xsl:if test="@id='about'">
           <script src="/scripts/way.js?v={$assetv}" defer="defer"></script>
@@ -1514,12 +1556,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p style="margin-top: 2rem; max-width: none;">
                 <xsl:copy-of select="Sub/node()"/>
             </p>
-            <a href="{CTA/@href}" class="btn btn-stacked">
-              <span class="btn-label"><xsl:value-of select="CTA"/></span>
-              <xsl:if test="CTA/@hint">
-                <span class="btn-hint"><xsl:value-of select="CTA/@hint"/></span>
-              </xsl:if>
-            </a>
+            <div class="hero-ctas">
+              <xsl:for-each select="CTA">
+                <a href="{@href}" class="btn btn-stacked">
+                  <xsl:if test="position() &gt; 1"><xsl:attribute name="class">btn btn-stacked btn-secondary</xsl:attribute></xsl:if>
+                  <xsl:if test="@service"><xsl:attribute name="data-service"><xsl:value-of select="@service"/></xsl:attribute></xsl:if>
+                  <span class="btn-label"><xsl:value-of select="."/></span>
+                  <xsl:if test="@hint">
+                    <span class="btn-hint"><xsl:value-of select="@hint"/></span>
+                  </xsl:if>
+                </a>
+              </xsl:for-each>
+            </div>
         </div>
         <div class="moire-container" id="moire"></div>
     </section>
@@ -1562,6 +1610,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </xsl:for-each>
         </div>
         <div class="moire-container" id="moire"></div>
+    </section>
+  </xsl:template>
+
+  <!-- Products: Ajared's own products, below the offers. Each card takes its product's palette; the whole card is the link -->
+  <xsl:template match="Products">
+    <section class="products" aria-labelledby="products-title">
+      <div class="products-head">
+        <span class="label"><xsl:value-of select="@label"/></span>
+        <h2 id="products-title"><xsl:copy-of select="Title/node()"/></h2>
+      </div>
+      <div class="products-grid">
+        <xsl:for-each select="Product">
+          <div class="product-card th-{@theme}">
+            <span class="label product-label"><xsl:value-of select="@label"/></span>
+            <h3><xsl:value-of select="@title"/></h3>
+            <p><xsl:copy-of select="Description/node()"/></p>
+            <a href="{@href}" class="product-link">
+              <xsl:if test="@service"><xsl:attribute name="data-service"><xsl:value-of select="@service"/></xsl:attribute></xsl:if>
+              <xsl:value-of select="CTA"/>
+            </a>
+          </div>
+        </xsl:for-each>
+      </div>
     </section>
   </xsl:template>
 
@@ -1670,6 +1741,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <svg class="inq-pyr" viewBox="0 0 110 105" aria-hidden="true"><path fill-rule="evenodd" d="M7 0 0 105h110zM15 30l-5 63h72z"/></svg>
         <h2>Thanks<span id="inquiry-done-name"></span>.</h2>
         <p>Your message is in. We reply within 48 hours.</p>
+        <button type="button" class="inq-send" data-close="data-close">Close</button>
+      </div>
+    </dialog>
+  </xsl:template>
+
+  <!-- Launch list: email-only sign-up for a product still in development, kept apart from the
+       inquiry form. scripts/notify.js opens it from any a[href="#notify"] or a #notify URL hash. -->
+  <xsl:template name="NotifyDialog">
+    <xsl:param name="product"/>
+    <dialog class="inquiry notify" id="notify" aria-labelledby="notify-title">
+      <form id="notify-form" class="inq-form" action="https://formspree.io/f/mrearkjn" method="POST" novalidate="novalidate">
+        <input type="hidden" name="_subject" value="Launch list — {$product}" />
+        <input type="hidden" name="_replyto" value="" />
+        <input type="hidden" name="list" value="{$product} launch" />
+        <input type="hidden" name="page" id="notify-page" value="" />
+        <div class="inq-top">
+          <svg class="inq-pyr" viewBox="0 0 110 105" aria-hidden="true"><path fill-rule="evenodd" d="M7 0 0 105h110zM15 30l-5 63h72z"/></svg>
+          <span class="inq-kicker">Launch list<span class="inq-re"><xsl:value-of select="$product"/></span></span>
+          <button type="button" class="inq-x" data-close="data-close" aria-label="Close launch list form">✕</button>
+        </div>
+        <h2 id="notify-title">Get told when <xsl:value-of select="$product"/> launches.</h2>
+        <label class="inq-field"><span>Email</span><input type="email" name="email" id="notify-email" required="required" autocomplete="email" placeholder="you@example.com" /></label>
+        <p class="inq-status" id="notify-status" role="status" aria-live="polite" hidden="hidden"></p>
+        <button type="submit" class="inq-send" id="notify-submit">Notify me ↗</button>
+        <p class="inq-foot">One email when it launches.</p>
+      </form>
+      <div class="inq-done" id="notify-done" hidden="hidden">
+        <svg class="inq-pyr" viewBox="0 0 110 105" aria-hidden="true"><path fill-rule="evenodd" d="M7 0 0 105h110zM15 30l-5 63h72z"/></svg>
+        <h2>You're on the list.</h2>
+        <p>We'll email you when <xsl:value-of select="$product"/> launches.</p>
         <button type="button" class="inq-send" data-close="data-close">Close</button>
       </div>
     </dialog>
