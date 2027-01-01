@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="/site-renderer.xslt"?>
-<Page id="index" title="Applied Intelligence for Enterprises" description="Ajared Research Inc helps enterprises implement AI that works — applied research, product development, and intelligent agents built for real operations." url="https://ajared.ca/">
+<Page id="index" title="Get AI working for you today" description="Ajared Research Inc helps enterprises implement AI that works — applied research, product development, and intelligent agents built for real operations." url="https://ajared.ca/">
   
   <Schema><![CDATA[
     {
@@ -187,9 +187,9 @@
     <Nav active="index" />
   </Header>
 
-  <Hero label="AI Research &amp; Product Studio">
+  <Hero question="Where is AI actually paying off in your business?">
     <Headline>Get AI<br/>working<br/>for you<br/><span class="accent">today.</span></Headline>
-    <Sub>We go past proofs of concepts to AI products that actually work for you. When you start <em>really</em> using AI today, you can supercharge your productivity — first personally, and then for your organization.</Sub>
+    <Sub>Most AI projects end as a good demo nobody uses. We build the part that comes after.</Sub>
     <CTA href="/ai-readiness/" hint="Free · 3 minutes · Personalized action plan">Assess your AI readiness →</CTA>
     <CTA href="#inquire" hint="Tell us what you want to build">Start a project →</CTA>
   </Hero>

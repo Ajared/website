@@ -499,6 +499,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
 
         /* Hero buttons: primary, then an optional secondary for visitors ready to start */
         .hero-text h1 .accent { color: var(--color-terra); }
+        .hero-question { font-size: clamp(1.1rem, 1.8vw, 1.45rem); line-height: 1.35; letter-spacing: -0.01em; color: var(--color-terra); margin: 0 0 1.25rem; max-width: 34rem; }
+        .hero-text p.hero-question:hover { color: var(--color-terra); }
         .hero-ctas { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 1rem; }
         .btn-secondary { border-color: var(--color-ink-light); color: var(--color-ink-dark); }
         .btn-secondary:hover { background: var(--color-ink-darkest); border-color: var(--color-ink-darkest); color: var(--color-bg); }
@@ -1565,7 +1567,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <xsl:template match="Hero">
     <section class="hero-section">
         <div class="hero-text">
-            <span class="label" style="margin-bottom: 2rem; color: #a1665e;"><xsl:value-of select="@label"/></span>
+            <xsl:choose>
+              <xsl:when test="@question"><p class="hero-question"><xsl:value-of select="@question"/></p></xsl:when>
+              <xsl:otherwise><span class="label" style="margin-bottom: 2rem; color: #a1665e;"><xsl:value-of select="@label"/></span></xsl:otherwise>
+            </xsl:choose>
             <h1><xsl:copy-of select="Headline/node()"/></h1>
             <p style="margin-top: 2rem; max-width: none;">
                 <xsl:copy-of select="Sub/node()"/>
@@ -1712,7 +1717,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <h2><a href="mailto:{@email}">innovation@<span style="color: #a1665e;">aja</span>red.ca</a></h2>
         </div>
         <div style="text-align:right; display:flex; flex-direction:column; justify-content:center; align-items:flex-end; gap:0.5rem;">
-            <p style="font-weight:700; color: var(--color-ink-darkest); max-width:none;">Applied Intelligence for Enterprises</p>
+            <p style="font-weight:700; color: var(--color-ink-darkest); max-width:none;">Get AI working for you today.</p>
             <p>© <xsl:value-of select="@year"/> Ajared Research Inc.</p>
             <span class="label">R<span style="color:#a1665e">e</span>s<span style="color:#a1665e">ea</span>rch,
                 <span style="color:#a1665e">e</span>d<span style="color:#a1665e">u</span>c<span style="color:#a1665e">a</span>t<span style="color:#a1665e">e</span>, d<span style="color:#a1665e">e</span>s<span style="color:#a1665e">i</span>gn.</span>
