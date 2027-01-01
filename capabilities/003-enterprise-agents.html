@@ -474,6 +474,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .product-card.th-familytree { --p-head: #442b27; --p-acc: #a1665e; --p-tint: #fbf1ec; }
         .product-card.th-retailytics { --p-head: #023b3b; --p-acc: #046363; --p-tint: #eaf5f5; }
         .product-card.th-senseofself { --p-head: #141414; --p-acc: #058c8c; --p-tint: #f1f4f4; }
+        .product-shot { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: var(--grid-line); border-radius: 4px; margin-bottom: 0.4rem; background: var(--p-tint); transition: transform 0.4s ease; }
+        .product-card:hover .product-shot { transform: translateY(-3px); }
+        @media (prefers-reduced-motion: reduce) { .product-shot { transition: none; } .product-card:hover .product-shot { transform: none; } }
         .product-card .product-label { color: var(--p-acc); }
         .product-card h3 { color: var(--p-head); }
         .product-card p { flex: 1; }
@@ -1240,6 +1243,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .page-capability-detail .cap-section--deliverables { order: 3; }
         .page-capability-detail .cap-offerings { display: flex; flex-wrap: wrap; gap: 1.75rem 2rem; }
         .page-capability-detail .cap-card { flex: 1 1 340px; display: flex; flex-direction: column; gap: 0.6rem; }
+        .cap-proof { display: flex; align-items: center; gap: 0.85rem; margin-top: 0.4rem; padding: 0.6rem; border: 1px solid var(--color-ink-lighter); border-radius: 6px; text-decoration: none; color: var(--color-ink-darkest); transition: border-color 0.2s, background 0.2s; }
+        .cap-proof:hover { border-color: var(--color-terra); background: rgba(161, 102, 94, 0.05); }
+        .cap-proof img { width: 120px; height: 90px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
+        .cap-proof-text { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.88rem; line-height: 1.45; }
+        .cap-proof-kicker { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-terra); font-weight: 700; }
         .page-capability-detail .cap-card h3 { align-self: flex-start; text-decoration: underline; text-decoration-color: var(--color-terra); text-decoration-thickness: 2px; text-underline-offset: 0.35em; text-decoration-skip-ink: none; padding-bottom: 0.2rem; }
         .page-capability-detail .cap-deliverables { display: block; color: var(--color-ink-darkest); }
         .page-capability-detail .cap-deliverables li { display: inline-block; border: 0; padding: 0; margin-right: 1.6rem; font-size: 1.05rem; line-height: 2.1; text-decoration: underline; text-decoration-color: var(--color-terra); text-decoration-thickness: 2px; text-underline-offset: 0.35em; text-decoration-skip-ink: none; }

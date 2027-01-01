@@ -92,6 +92,7 @@
         <Offering>
           <Title>Location Intelligence</Title>
           <Description>Geospatial data strategy and location-aware AI for decisions that depend on where things are.</Description>
+          <Proof product="Retailytics" href="https://retailytics.ajared.ng" image="/images/products/retailytics.webp">Our own store data for Nigeria, collected in person and mapped down to the ward →</Proof>
         </Offering>
         <Offering>
           <Title>Generative Engine Optimization</Title>
