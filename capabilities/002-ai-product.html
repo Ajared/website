@@ -1262,19 +1262,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .cap-proof-text { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.88rem; line-height: 1.45; }
         .cap-proof-kicker { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-terra); font-weight: 700; }
         .detail-title-tagline { flex-basis: 100%; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #bfe3e0; margin: 0.35rem 0 0; max-width: none; }
-        .cap-lead-get { margin-top: 1rem; font-size: 0.92rem !important; line-height: 1.7 !important; letter-spacing: 0 !important; color: var(--color-ink-dark) !important; }
-        .cap-lead-get-label { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-terra); margin-right: 0.6rem; }
-        .cap-lead-get .sep { color: var(--color-ink-light); }
-        .cap-lead-get .item { white-space: nowrap; }
-        .cap-lead-also { display: block; font-size: 0.82rem; color: var(--color-ink-light); }
-        /* What you get: compact inline checklist; the optional extra is one muted line */
-        .page-capability-detail .cap-section--deliverables { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-        .page-capability-detail .cap-section--deliverables .cap-section-title { margin-bottom: 0.8rem; }
-        .cap-kit { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
-        .cap-kit li { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.95rem; line-height: 1.5; color: var(--color-ink-darkest); }
-        .cap-kit .d-icon { width: 14px; height: 14px; color: var(--color-terra); flex-shrink: 0; }
-        .cap-also { margin-top: 0.6rem; font-size: 0.85rem; color: var(--color-ink-dark); max-width: none; }
-        .cap-also strong { font-weight: 600; color: var(--color-ink-darkest); }
+        .cap-lead-get { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-top: 1.1rem; font-size: 0.92rem !important; line-height: 1.4 !important; letter-spacing: 0 !important; color: var(--color-ink-dark) !important; }
+        .cap-lead-get-label { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-terra); margin-right: 0.3rem; }
+        .cap-lead-get .item { display: inline-block; white-space: nowrap; background: var(--color-terra); color: #fff; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; padding: 0.5rem 0.7rem; border-radius: 4px; }
+        .cap-lead-also { flex-basis: 100%; margin-top: 0.2rem; font-size: 0.82rem; color: var(--color-ink-light); }
 
 
         @media (max-width: 1100px) {
@@ -1288,7 +1279,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             .cap-card { padding-left: 1rem; padding-right: 1rem; }
             .page-capability-detail .cap-offerings { grid-template-columns: minmax(0, 1fr); }
             .page-capability-detail .cap-card { padding: 1.25rem; }
-            .cap-kit { flex-direction: column; gap: 0.35rem; }
             .cap-flow { flex-wrap: nowrap; }
             .cap-flow li { font-size: clamp(0.82rem, 3.9vw, 1rem); white-space: nowrap; }
             .cap-flow .n { display: none; }
@@ -1511,7 +1501,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <div class="page-body">
 <div class="cap-lead">
 <p>We take products from first idea to launch, and keep making them better. Research, design, product management and engineering, under one roof.</p>
-<p class="cap-lead-get"><span class="cap-lead-get-label">You get</span><span class="item">Research findings</span><span class="sep" aria-hidden="true"> · </span><span class="item">Product strategy + roadmap</span><span class="sep" aria-hidden="true"> · </span><span class="item">Tested prototypes + design system</span><span class="sep" aria-hidden="true"> · </span><span class="item">Production-ready product</span><span class="sep" aria-hidden="true"> · </span><span class="item">Launch plan + analytics</span><span class="sep" aria-hidden="true"> · </span><span class="item">1-month MVP sprint</span><span class="cap-lead-also">Also available: fractional product management</span></p>
+<p class="cap-lead-get"><span class="cap-lead-get-label">You get</span><span class="item">Research findings</span><span class="item">Product strategy + roadmap</span><span class="item">Tested prototypes + design system</span><span class="item">Production-ready product</span><span class="item">Launch plan + analytics</span><span class="item">1-month MVP sprint</span><span class="cap-lead-also">Also available: fractional product management</span></p>
 </div>
 <section class="cap-section cap-section--what"><h2 class="cap-section-title">What We Do</h2>
 <div class="cap-offerings">
