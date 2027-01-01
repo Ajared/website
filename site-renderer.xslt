@@ -1295,14 +1295,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
         .cap-proof-text { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.88rem; line-height: 1.45; }
         .cap-proof-kicker { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-terra); font-weight: 700; }
         .detail-title-tagline { flex-basis: 100%; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #bfe3e0; margin: 0.35rem 0 0; max-width: none; }
-        /* What you get: one tile per deliverable, optional extra as a dashed pill */
-        .cap-kit { list-style: none; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 1rem; }
-        .cap-kit li { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; min-height: 140px; padding: 1.25rem; background: var(--color-ink-darkest); color: #fff; border-radius: 6px; border-bottom: 3px solid var(--color-terra); }
-        .cap-kit .d-icon { width: 30px; height: 30px; color: #7fd1c8; }
-        .cap-kit .d-name { font-size: 1.05rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
-        .cap-also { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.25rem; padding: 0.6rem 1rem; border: 1.5px dashed var(--color-ink-light); border-radius: 6px; font-size: 0.95rem; color: var(--color-ink-dark); max-width: none; }
-        .cap-also .plus { font-family: var(--font-mono); font-weight: 700; color: var(--color-terra); }
-        .cap-also strong { color: var(--color-ink-darkest); }
+        /* What you get: compact inline checklist; the optional extra is one muted line */
+        .page-capability-detail .cap-section--deliverables { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .page-capability-detail .cap-section--deliverables .cap-section-title { margin-bottom: 0.8rem; }
+        .cap-kit { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+        .cap-kit li { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.95rem; line-height: 1.5; color: var(--color-ink-darkest); }
+        .cap-kit .d-icon { width: 14px; height: 14px; color: var(--color-terra); flex-shrink: 0; }
+        .cap-also { margin-top: 0.6rem; font-size: 0.85rem; color: var(--color-ink-dark); max-width: none; }
+        .cap-also strong { font-weight: 600; color: var(--color-ink-darkest); }
 
 
         @media (max-width: 1100px) {
@@ -1316,8 +1316,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
             .cap-card { padding-left: 1rem; padding-right: 1rem; }
             .page-capability-detail .cap-offerings { grid-template-columns: minmax(0, 1fr); }
             .page-capability-detail .cap-card { padding: 1.25rem; }
-            .cap-kit { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.75rem; }
-            .cap-kit li { min-height: 120px; padding: 1rem; }
+            .cap-kit { flex-direction: column; gap: 0.35rem; }
             .cap-flow { flex-wrap: nowrap; }
             .cap-flow li { font-size: clamp(0.82rem, 3.9vw, 1rem); white-space: nowrap; }
             .cap-flow .n { display: none; }
@@ -2148,26 +2147,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </xsl:template>
 
   <xsl:template match="Deliverables">
-    <xsl:variable name="n" select="count(Row[not(@checked='false')])"/>
-    <!-- Columns so rows come out even: 6 → 3 + 3, 4 → one row of 4 -->
     <ul class="cap-kit">
-      <xsl:attribute name="style">--cols: <xsl:choose>
-        <xsl:when test="$n mod 3 = 0">3</xsl:when>
-        <xsl:when test="$n &lt;= 5"><xsl:value-of select="$n"/></xsl:when>
-        <xsl:otherwise>4</xsl:otherwise>
-      </xsl:choose></xsl:attribute>
       <xsl:for-each select="Row[not(@checked='false')]">
-        <li>
-          <svg class="d-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h11l7 7v19H8z"/><path d="M19 3v7h7"/><path d="M12.5 19.5l3 3 5.5-6"/></svg>
-          <span class="d-name"><xsl:value-of select="."/></span>
-        </li>
+        <li><svg class="d-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><xsl:value-of select="."/></li>
       </xsl:for-each>
     </ul>
     <xsl:for-each select="Row[@checked='false']">
-      <p class="cap-also"><span class="plus" aria-hidden="true">+</span><span>Also available: <strong><xsl:choose>
+      <p class="cap-also">Also available: <strong><xsl:choose>
         <xsl:when test="starts-with(., 'Optional: ')"><xsl:value-of select="substring-after(., 'Optional: ')"/></xsl:when>
         <xsl:otherwise><xsl:value-of select="."/></xsl:otherwise>
-      </xsl:choose></strong></span></p>
+      </xsl:choose></strong></p>
     </xsl:for-each>
   </xsl:template>
 
