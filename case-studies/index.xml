@@ -90,7 +90,7 @@
   </StaticHero>
 
   <ProjectList>
-    <Project id="001" href="#">
+    <Project id="001" href="/posts/decksense-engineering/">
       <Title>DeckSense</Title>
       <Meta>AI Product Management</Meta>
       <Year>2025</Year>
@@ -107,6 +107,6 @@
   <!-- POSTS:END -->
   </PostList>
 
-  <Footer email="innovation@ajared.ca" year="2026"/>
+  <Footer email="innovation@ajared.ca" year="2027"/>
 
 </Page>

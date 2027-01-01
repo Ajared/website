@@ -2875,8 +2875,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <!-- CTA -->
           <div class="cta-block">
             <h3>Ready to accelerate your AI journey?</h3>
-            <p>Book a 30-minute consultation to build your personalized AI roadmap.</p>
-            <a href="https://cal.com/ajared" target="_blank" rel="noopener noreferrer" class="btn-cta">Book a Consultation</a>
+            <p>Book a 30-minute call with Chu ($500 USD). You get a written action plan within 24 hours.</p>
+            <a href="/talk/" class="btn-cta">Book a Call</a>
           </div>
           <div class="retake-area">
             <button class="btn-retake" onclick="retake()">&#8635; Retake Assessment</button>
@@ -2884,7 +2884,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
 
         <footer class="site-footer">
-          <p>&#169; 2026 <a href="/">Ajared Research Inc.</a></p>
+          <p>&#169; 2027 <a href="/">Ajared Research Inc.</a></p>
           <span class="footer-label">R<span style="color:#a1665e">e</span>s<span style="color:#a1665e">ea</span>rch,
             <span style="color:#a1665e">e</span>d<span style="color:#a1665e">u</span>c<span style="color:#a1665e">a</span>t<span style="color:#a1665e">e</span>, d<span style="color:#a1665e">e</span>s<span style="color:#a1665e">i</span>gn.</span>
         </footer>
