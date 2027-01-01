@@ -1262,6 +1262,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .cap-proof-text { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.88rem; line-height: 1.45; }
         .cap-proof-kicker { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-terra); font-weight: 700; }
         .detail-title-tagline { flex-basis: 100%; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #bfe3e0; margin: 0.35rem 0 0; max-width: none; }
+        .cap-lead-get { margin-top: 1rem; font-size: 0.92rem !important; line-height: 1.7 !important; letter-spacing: 0 !important; color: var(--color-ink-dark) !important; }
+        .cap-lead-get-label { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-terra); margin-right: 0.6rem; }
+        .cap-lead-get .sep { color: var(--color-ink-light); }
+        .cap-lead-get .item { white-space: nowrap; }
+        .cap-lead-also { display: block; font-size: 0.82rem; color: var(--color-ink-light); }
         /* What you get: compact inline checklist; the optional extra is one muted line */
         .page-capability-detail .cap-section--deliverables { padding-top: 1.5rem; padding-bottom: 1.5rem; }
         .page-capability-detail .cap-section--deliverables .cap-section-title { margin-bottom: 0.8rem; }
@@ -1504,7 +1509,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <p class="detail-title-tagline">Hours back for your team every week</p>
 </div>
 <div class="page-body">
-<div class="cap-lead"><p>AI agents that do real work inside your company: processing documents, moving data between systems and making routine decisions. Built for production, so your team can focus on the work that needs a human.</p></div>
+<div class="cap-lead">
+<p>AI agents that do real work inside your company: processing documents, moving data between systems and making routine decisions. Built for production, so your team can focus on the work that needs a human.</p>
+<p class="cap-lead-get"><span class="cap-lead-get-label">You get</span><span class="item">Architecture document</span><span class="sep" aria-hidden="true"> · </span><span class="item">Production agent + test suite</span><span class="sep" aria-hidden="true"> · </span><span class="item">Integrations + API docs</span><span class="sep" aria-hidden="true"> · </span><span class="item">Monitoring + alerts</span><span class="cap-lead-also">Also available: ongoing operations</span></p>
+</div>
 <section class="cap-section cap-section--what"><h2 class="cap-section-title">What We Do</h2>
 <div class="cap-offerings">
 <div class="cap-card">
@@ -1519,18 +1527,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <h3>Task Automation</h3>
 <p>End-to-end workflows across the systems you already use, built to handle volume and edge cases.</p>
 </div>
-</div></section><section class="cap-section cap-section--deliverables"><h2 class="cap-section-title">What you get</h2>
-<ul class="cap-kit">
-<li>
-<svg class="d-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"></path></svg>Architecture document</li>
-<li>
-<svg class="d-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"></path></svg>Production agent + test suite</li>
-<li>
-<svg class="d-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"></path></svg>Integrations + API docs</li>
-<li>
-<svg class="d-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"></path></svg>Monitoring + alerts</li>
-</ul>
-<p class="cap-also">Also available: <strong>ongoing operations</strong></p></section>
+</div></section>
 </div>
 <div class="cap-nav">
 <a href="/capabilities/002-ai-product.html" class="cap-nav-prev">← Product Development &amp; Management</a><a href="/capabilities/" class="cap-nav-center">All Capabilities</a><a href="/capabilities/004-data-strategy.html" class="cap-nav-next">Data &amp; AI Strategy →</a>
