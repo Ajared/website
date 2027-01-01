@@ -104,6 +104,7 @@
         <Offering>
           <Title>AI-Powered Engineering</Title>
           <Description>Full-stack development with AI tooling, built for production rather than demos.</Description>
+          <Proof product="Family Tree" href="https://familytree.ajared.ng" image="/images/products/familytree.webp">Our own family-history web app, designed, built and launched in-house →</Proof>
         </Offering>
       </Offerings>
     </Section>
