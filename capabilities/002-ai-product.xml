@@ -77,6 +77,7 @@
 
   <CapabilityHero>
     <Title>Product Development &amp; Management</Title>
+    <Tagline>From idea to a product your customers use</Tagline>
   </CapabilityHero>
 
   <PageBody>
@@ -110,7 +111,7 @@
     </Section>
 
 
-    <Section title="Deliverables">
+    <Section title="What you get">
       <Deliverables>
         <Row checked="true">Research findings</Row>
         <Row checked="true">Product strategy + roadmap</Row>

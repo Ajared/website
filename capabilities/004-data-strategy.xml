@@ -77,6 +77,7 @@
 
   <CapabilityHero>
     <Title>Data &amp; AI Strategy</Title>
+    <Tagline>Know where AI pays off before you spend</Tagline>
   </CapabilityHero>
 
   <PageBody>
@@ -106,7 +107,7 @@
     </Section>
 
 
-    <Section title="Deliverables">
+    <Section title="What you get">
       <Deliverables>
         <Row checked="true">Data audit + gap analysis</Row>
         <Row checked="true">AI readiness score</Row>
