@@ -1281,14 +1281,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
         .cap-proof-text { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.88rem; line-height: 1.45; }
         .cap-proof-kicker { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-terra); font-weight: 700; }
         .detail-title-tagline { flex-basis: 100%; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #bfe3e0; margin: 0.35rem 0 0; max-width: none; }
-        /* What you get: compact inline checklist; the optional extra is one muted line */
-        .page-capability-detail .cap-section--deliverables { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-        .page-capability-detail .cap-section--deliverables .cap-section-title { margin-bottom: 0.8rem; }
-        .cap-kit { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
-        .cap-kit li { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.95rem; line-height: 1.5; color: var(--color-ink-darkest); }
-        .cap-kit .d-icon { width: 14px; height: 14px; color: var(--color-terra); flex-shrink: 0; }
-        .cap-also { margin-top: 0.6rem; font-size: 0.85rem; color: var(--color-ink-dark); max-width: none; }
-        .cap-also strong { font-weight: 600; color: var(--color-ink-darkest); }
+        .cap-lead-get { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-top: 1.1rem; font-size: 0.92rem !important; line-height: 1.4 !important; letter-spacing: 0 !important; color: var(--color-ink-dark) !important; }
+        .cap-lead-get-label { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-terra); margin-right: 0.3rem; }
+        .cap-lead-get .item { display: inline-block; white-space: nowrap; background: var(--color-terra); color: #fff; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; padding: 0.5rem 0.7rem; border-radius: 4px; }
+        .cap-lead-also { flex-basis: 100%; margin-top: 0.2rem; font-size: 0.82rem; color: var(--color-ink-light); }
 
 
         @media (max-width: 1100px) {
@@ -1302,7 +1298,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
             .cap-card { padding-left: 1rem; padding-right: 1rem; }
             .page-capability-detail .cap-offerings { grid-template-columns: minmax(0, 1fr); }
             .page-capability-detail .cap-card { padding: 1.25rem; }
-            .cap-kit { flex-direction: column; gap: 0.35rem; }
             .cap-flow { flex-wrap: nowrap; }
             .cap-flow li { font-size: clamp(0.82rem, 3.9vw, 1rem); white-space: nowrap; }
             .cap-flow .n { display: none; }
@@ -2033,9 +2028,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <xsl:if test="Section[1]/Intro">
         <div class="cap-lead">
           <xsl:for-each select="Section[1]/Intro/p"><p><xsl:copy-of select="node()"/></p></xsl:for-each>
+          <!-- One line of deliverables under the intro -->
+          <xsl:if test="Section/Deliverables">
+            <p class="cap-lead-get"><span class="cap-lead-get-label">You get</span>
+              <xsl:for-each select="Section/Deliverables/Row[not(@checked='false')]"><span class="item"><xsl:value-of select="."/></span></xsl:for-each>
+              <xsl:for-each select="Section/Deliverables/Row[@checked='false']"><span class="cap-lead-also">Also available: <xsl:choose>
+                <xsl:when test="starts-with(., 'Optional: ')"><xsl:value-of select="substring-after(., 'Optional: ')"/></xsl:when>
+                <xsl:otherwise><xsl:value-of select="."/></xsl:otherwise>
+              </xsl:choose></span></xsl:for-each>
+            </p>
+          </xsl:if>
         </div>
       </xsl:if>
-      <xsl:apply-templates select="Section" />
+      <xsl:apply-templates select="Section[not(Deliverables)]" />
     </div>
   </xsl:template>
 
@@ -2052,7 +2057,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </xsl:if>
       <xsl:apply-templates select="Offerings" />
       <xsl:apply-templates select="Process" />
-      <xsl:apply-templates select="Deliverables" />
     </section>
   </xsl:template>
 
@@ -2086,19 +2090,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </ol>
   </xsl:template>
 
-  <xsl:template match="Deliverables">
-    <ul class="cap-kit">
-      <xsl:for-each select="Row[not(@checked='false')]">
-        <li><svg class="d-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg><xsl:value-of select="."/></li>
-      </xsl:for-each>
-    </ul>
-    <xsl:for-each select="Row[@checked='false']">
-      <p class="cap-also">Also available: <strong><xsl:choose>
-        <xsl:when test="starts-with(., 'Optional: ')"><xsl:value-of select="substring-after(., 'Optional: ')"/></xsl:when>
-        <xsl:otherwise><xsl:value-of select="."/></xsl:otherwise>
-      </xsl:choose></strong></p>
-    </xsl:for-each>
-  </xsl:template>
 
   <xsl:template match="CapNav">
     <div class="cap-nav">
