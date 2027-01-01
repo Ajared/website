@@ -2563,9 +2563,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="sprint-cta-row">
           <div>
             <span class="label">Ready to apply?</span>
-            <p style="margin-top:0.5rem;">Book a 20-minute discovery call to confirm your spot and align on sprint goals.</p>
+            <p style="margin-top:0.5rem;">Book a 30-minute call with Chu ($500 USD) to scope your sprint. You get a written action plan within 24 hours.</p>
           </div>
-          <a href="https://cal.com/ajared" target="_blank" rel="noopener noreferrer" class="sprint-btn" style="white-space:nowrap; display:inline-block;">Book a Discovery Call ↗</a>
+          <a href="/talk/" class="sprint-btn" style="white-space:nowrap; display:inline-block;">Book a Call →</a>
         </div>
 
         <div style="text-align:center;">
