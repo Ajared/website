@@ -1334,7 +1334,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .site-links a:hover, .site-links a[aria-current] { color: var(--color-terra); }
         .site-links a[aria-current] { text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
 
-        /* Collaboration pill: pyramid + label, shrinks to a small pyramid on scroll and on phones */
+        /* Build-with-us pill: pyramid + label. Shrinks to a small pyramid on scroll on wide screens; on phones the label always stays visible */
         .site-cta { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-terra); background: var(--color-bg); border: 1px solid var(--color-terra); border-radius: 6px; padding: 0.25rem 0.75rem 0.25rem 0.45rem; text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: padding 0.3s ease, gap 0.3s ease, border-color 0.3s ease, background 0.2s, color 0.2s; }
         .site-cta .pyr { width: 20px; height: 19px; fill: #16a99c; flex-shrink: 0; transition: width 0.3s ease, height 0.3s ease, fill 0.2s; }
         .site-cta .t { max-width: 15rem; overflow: hidden; transition: max-width 0.35s ease, opacity 0.25s ease; }
@@ -1355,9 +1355,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             .site-links { overflow-x: auto; scrollbar-width: none; min-width: 0; }
             .site-links::-webkit-scrollbar { display: none; }
             .site-links a { padding: 0.35rem 0.35rem; font-size: 0.64rem; text-transform: none; letter-spacing: 0; }
-            .site-cta { gap: 0; padding: 0.3rem; border-color: transparent; }
-            .site-cta .t { max-width: 0; opacity: 0; }
-            .site-cta .pyr { width: 15px; height: 14px; }
+            .site-cta, html.is-scrolled .site-cta:not(:hover):not(:focus-visible) { gap: 0.35rem; padding: 0.3rem 0.45rem; border-color: var(--color-terra); font-size: 0.58rem; letter-spacing: 0.04em; white-space: nowrap; flex-shrink: 0; }
+            .site-cta .t, html.is-scrolled .site-cta:not(:hover):not(:focus-visible) .t { max-width: 15rem; opacity: 1; }
+            .site-cta .pyr, html.is-scrolled .site-cta:not(:hover):not(:focus-visible) .pyr { width: 12px; height: 11px; }
             .detail-title { padding: 0.85rem 1rem; min-height: 0; }
             .detail-title h1 { font-size: clamp(1.4rem, 6.5vw, 1.9rem); }
             .detail-title-crumb { font-size: 0.62rem; }
@@ -1439,7 +1439,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <div class="main-content">
 <div class="ruler-x"></div>
 <header class="site-header"><div class="site-bar">
-<a href="/" class="site-brand" aria-label="Ajared Research home"><img src="/logo.png" alt="Ajared"><span class="logo-text">Research Inc.</span></a><nav class="site-links" aria-label="Main"><a href="/capabilities/" aria-current="page">Capabilities</a><a href="/about/">About</a><a href="https://www.ajared.ng">Read</a></nav><a href="#inquire" class="site-cta" aria-label="Open for collaboration: start an inquiry"><svg class="pyr" viewBox="0 0 110 105" aria-hidden="true"><path fill-rule="evenodd" d="M7 0 0 105h110zM15 30l-5 63h72z"></path></svg><span class="t">Open for collaboration</span></a>
+<a href="/" class="site-brand" aria-label="Ajared Research home"><img src="/logo.png" alt="Ajared"><span class="logo-text">Research Inc.</span></a><nav class="site-links" aria-label="Main"><a href="/capabilities/" aria-current="page">Capabilities</a><a href="/about/">About</a><a href="https://www.ajared.ng">Read</a></nav><a href="#inquire" class="site-cta" aria-label="Build with us: start an inquiry"><svg class="pyr" viewBox="0 0 110 105" aria-hidden="true"><path fill-rule="evenodd" d="M7 0 0 105h110zM15 30l-5 63h72z"></path></svg><span class="t">Build with us</span></a>
 </div></header><div class="detail-title">
 <canvas class="hero-detail-moire" id="heroMoire"></canvas><a href="/capabilities/" class="detail-title-crumb">Capabilities /</a><h1>Data &amp; AI Strategy</h1>
 </div>
