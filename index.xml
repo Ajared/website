@@ -212,7 +212,7 @@
 
   <OfferGrid>
     <Offer number="01" tag="Advisory" title="Talk to a Human about AI" href="/talk/">
-      <Description>Not a chatbot or a vendor pitch. A 30-minute conversation with an AI practitioner — walk away knowing exactly where AI fits you or your organisation: what to skip, and what's actually working right now.</Description>
+      <Description>After talking for 30 minutes, walk away knowing exactly where AI fits you or your business, what to skip and what works right now.</Description>
       <Byline name="Chu Nnodu" role="Enterprise PM &amp; AI product builder" photo="https://chunnodu.com/images/headshot2026.jpg"/>
     </Offer>
     <Offer number="02" tag="Build" title="1 Month AI Development Sprint" href="/ai-sprint/">
